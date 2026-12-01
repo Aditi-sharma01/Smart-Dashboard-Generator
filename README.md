@@ -1,51 +1,88 @@
-An AI-powered web application that transforms raw CSV files into interactive analytics dashboards. It automatically detects data types, generates key performance indicators (KPIs), creates meaningful visualizations, and provides AI-powered business insights using Google Gemini.
+# Smart Dashboard Generator
 
-## 🚀 Features
+Smart Dashboard Generator is a web application for exploring CSV data. Upload a file to see automatically detected column types, calculated metrics, visualizations, and a preview of the records.
 
-- **CSV File Upload:** Upload CSV files through file selection or drag and drop.
-- **Automatic Data Detection:** Identifies numerical, categorical, date, text, and identifier columns.
-- **Dynamic KPI Generation:** Automatically calculates important metrics such as total records, total sales, averages, and date ranges.
-- **Interactive Visualizations:** Generates charts based on the uploaded dataset.
-- **AI Business Insights:** Uses Google Gemini to generate meaningful insights from data.
-- **Ask Your Data:** Ask questions about your dataset using natural language.
-- **Data Preview:** Preview uploaded records before exploring the dashboard.
-- **Dynamic Analysis:** Works with different datasets instead of relying on fixed data.
+## Features
 
-## 🛠️ Tech Stack
+- Upload CSV files by browsing or dragging and dropping.
+- Detect numeric, date, categorical, text, and identifier columns.
+- Calculate relevant KPIs from the uploaded records.
+- Generate responsive charts based on the available data.
+- Preview the first 10 records in a dynamically generated table.
+- Request business insights and ask natural-language questions with Google Gemini.
+- Calculate question results in JavaScript using the original CSV records.
+- Fall back to supported local question calculations when Gemini is unavailable.
+- Remove a dataset and upload another at any time.
 
-| Technology | Purpose |
-|---|---|
-| React.js | Frontend user interface |
-| JavaScript | Data processing and calculations |
-| Vite | Frontend development and build tool |
-| PapaParse | CSV file parsing |
-| Recharts | Data visualization |
-| Node.js | Backend runtime |
-| Express.js | Backend API |
-| Google Gemini API | AI-generated insights and natural-language queries |
+## Technology
 
-## ⚙️ How It Works
+- React and JavaScript
+- Vite
+- PapaParse
+- Recharts
+- Node.js and Express
+- Google GenAI JavaScript SDK (`@google/genai`)
 
-1. Upload a CSV file to the application.
-2. PapaParse reads and converts the CSV data into structured JavaScript objects.
-3. The application detects the data types of available columns.
-4. Relevant KPIs are calculated dynamically.
-5. Data is grouped and processed to generate suitable charts.
-6. Google Gemini helps generate business insights and interpret natural-language questions.
-7. Explore the results through an interactive dashboard.
+## Requirements
 
-## 📁 Project Structure
+- Node.js 20.12 or later
+- npm
+- A Google Gemini API key for AI-generated insights and question interpretation
 
-```text
-Smart-Dashboard-Generator/
-│
-├── src/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── style.css
-│
-├── server.js
-├── index.html
-├── package.json
-├── .env
-└── README.md
+## Setup
+
+Install the project dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-3.8-flash
+PORT=3001
+```
+
+`GEMINI_MODEL` and `PORT` are optional; the backend defaults to `gemini-3.8-flash` and port `3001`. Keep `.env` private. It is excluded by `.gitignore`, and the API key is read by the backend rather than frontend code.
+
+## Run the application
+
+Start the backend and frontend in separate terminals from the project directory.
+
+Terminal 1 — backend:
+
+```bash
+npm run server
+```
+
+Terminal 2 — frontend:
+
+```bash
+npm run dev
+```
+
+Open the local URL printed by Vite, usually `http://localhost:5173`.
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+## Using the dashboard
+
+1. Upload a `.csv` file.
+2. Review the detected columns, KPIs, charts, and data preview.
+3. Generate business insights or ask a question using the displayed column names.
+4. Remove the current dataset to start again with another file.
+
+CSV parsing, dashboard calculations, and question-result calculations run in the browser. The AI backend receives a calculated dataset summary for interpretation; it does not receive the complete CSV. If Gemini is unavailable, supported questions can still be calculated locally. Local fallback supports a limited set of operations and works best when the question uses exact column names.
+
+## Backend endpoints
+
+- `GET /api/health` — reports backend and Gemini configuration status.
+- `POST /api/insights` — generates insights from calculated dataset information.
+- `POST /api/ask` — interprets a question and returns a validated operation for the frontend to calculate.
+
